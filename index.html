@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Teddy Day 🧸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Pacifico&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height:100vh;
+  background:#ffd6e8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+.container { text-align:center; }
+
+/* TEDDY */
+.teddy {
+  position:relative;
+  font-size:110px;
+  transform:translateY(120px);
+  opacity:0;
+  transition:transform 1s ease, opacity 1s ease;
+}
+
+.teddy.show {
+  transform:translateY(0);
+  opacity:1;
+  animation:bounce 1s ease, wave 1.6s ease 1.6s infinite;
+}
+
+/* HEART WITH S */
+.heart-wrap {
+  position:absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:32px;
+  animation:pulse 1.4s infinite;
+}
+
+.heart-wrap span {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:16px;
+  font-weight:600;
+  color:white;
+}
+
+/* MESSAGE */
+.message {
+  opacity:0;
+  margin-top:25px;
+  transition:opacity 1s ease;
+}
+
+.message.show { opacity:1; }
+
+h1 {
+  font-family:'Pacifico',cursive;
+  color:#ff4f8b;
+}
+
+p {
+  color:#5a2a3a;
+  margin-top:10px;
+  font-size:18px;
+}
+
+/* BUTTON */
+button {
+  margin-top:25px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4f8b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,79,139,0.6);
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position:absolute;
+  font-size:20px;
+  animation:floatUp 4s linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+  0% { transform:translateY(0); }
+  50% { transform:translateY(-20px); }
+  100% { transform:translateY(0); }
+}
+
+@keyframes wave {
+  0% { transform:rotate(0deg); }
+  25% { transform:rotate(6deg); }
+  50% { transform:rotate(-6deg); }
+  75% { transform:rotate(6deg); }
+  100% { transform:rotate(0deg); }
+}
+
+@keyframes pulse {
+  0%,100% { transform:translateX(-50%) scale(1); }
+  50% { transform:translateX(-50%) scale(1.25); }
+}
+
+@keyframes floatUp {
+  0% { opacity:0; transform:translateY(0) scale(0.5); }
+  50% { opacity:1; }
+  100% { opacity:0; transform:translateY(-600px) scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="teddy" id="teddy">
+    🧸
+    <div class="heart-wrap">
+      ❤️
+      <span>S</span>
+    </div>
+  </div>
+
+  <div class="message" id="message">
+    <h1>Happy Teddy Day, Baby</h1>
+    <p>
+      This teddy comes with my hugs stitched into it<br>
+      so whenever you hold it, I'll be right there with you hehe 🤍
+    </p>
+  </div>
+
+  <button id="btn" onclick="start()">Tap for a Hug 🤍</button>
+
+</div>
+
+<script>
+function start() {
+  document.getElementById('teddy').classList.add('show');
+  document.getElementById('btn').style.display = 'none';
+
+  setTimeout(() => {
+    document.getElementById('message').classList.add('show');
+  }, 1800);
+
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💗';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '0px';
+    heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
